@@ -52,7 +52,11 @@ export default function Footer() {
             <ul className="space-y-2">
               {[
                 { href: '/compare', label: 'Comparison Table' },
-                { href: '/calculator', label: 'True Cost Calculator' },
+                { href: '/calculator', label: 'Calculators' },
+                { href: '/rule-changes', label: 'Rule Change Tracker' },
+                { href: '/hidden-costs', label: 'Hidden Costs Guide' },
+                { href: '/payouts', label: 'Payout Tracker' },
+                { href: '/quiz', label: 'Firm Finder Quiz' },
                 { href: '/blog', label: 'Analysis' },
                 { href: '/newsletter', label: 'Newsletter' },
                 { href: '/about', label: 'Transparency' },
