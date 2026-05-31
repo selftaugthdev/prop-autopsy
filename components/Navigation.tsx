@@ -8,10 +8,11 @@ import clsx from 'clsx'
 
 const navLinks = [
   { href: '/firms', label: 'Firms' },
+  { href: '/best', label: 'Best For' },
   { href: '/compare', label: 'Compare' },
-  { href: '/calculator', label: 'Calculator' },
+  { href: '/calculator', label: 'Tools' },
+  { href: '/quiz', label: 'Firm Finder' },
   { href: '/blog', label: 'Analysis' },
-  { href: '/newsletter', label: 'Newsletter' },
 ]
 
 export default function Navigation() {
@@ -57,10 +58,10 @@ export default function Navigation() {
               About
             </Link>
             <Link
-              href="/compare"
+              href="/quiz"
               className="px-3 py-1.5 bg-red-600 hover:bg-red-500 text-white text-sm font-medium rounded transition-colors"
             >
-              Compare Firms
+              Find My Firm
             </Link>
           </div>
 
@@ -94,6 +95,13 @@ export default function Navigation() {
                 {link.label}
               </Link>
             ))}
+            <Link
+              href="/payouts"
+              onClick={() => setOpen(false)}
+              className="block px-3 py-2 rounded text-sm font-medium text-neutral-400 hover:text-neutral-100"
+            >
+              Payout Tracker
+            </Link>
             <Link
               href="/about"
               onClick={() => setOpen(false)}

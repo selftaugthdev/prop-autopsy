@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { ChevronUp, ChevronDown, ExternalLink } from 'lucide-react'
-import { firms, getDrawdownLabel, getNewsTradingLabel } from '@/lib/firms'
+import { firms, getDrawdownLabel, getNewsTradingLabel, getFundingTypeLabel } from '@/lib/firms'
 import FirmStatusBadge from './FirmStatusBadge'
 import type { Firm } from '@/lib/types'
 import clsx from 'clsx'
@@ -18,6 +18,7 @@ const filterDefaults = {
   newsTrading: 'all',
   affiliateProgram: 'all',
   weekendHolds: 'all',
+  fundingType: 'all',
 }
 
 export default function ComparisonTable() {
@@ -45,6 +46,7 @@ export default function ComparisonTable() {
       if (filters.affiliateProgram === 'no' && f.hasAffiliateProgram) return false
       if (filters.weekendHolds === 'yes' && !f.holdOverWeekend) return false
       if (filters.weekendHolds === 'no' && f.holdOverWeekend) return false
+      if (filters.fundingType !== 'all' && f.fundingType !== filters.fundingType) return false
       return true
     })
     .sort((a, b) => {
@@ -103,7 +105,7 @@ export default function ComparisonTable() {
             Reset
           </button>
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3">
           <FilterSelect
             label="Drawdown Type"
             field="drawdownType"
@@ -154,6 +156,14 @@ export default function ComparisonTable() {
               { value: 'no', label: 'No Program' },
             ]}
           />
+          <FilterSelect
+            label="Funding Type"
+            field="fundingType"
+            options={[
+              { value: 'sim', label: 'Sim-Funded' },
+              { value: 'live', label: 'Live-Funded' },
+            ]}
+          />
         </div>
       </div>
 
@@ -198,6 +208,9 @@ export default function ComparisonTable() {
                   Payout Speed
                 </th>
                 <th className="text-left px-4 py-3 font-semibold text-neutral-400 text-xs uppercase tracking-wider whitespace-nowrap">
+                  Funding
+                </th>
+                <th className="text-left px-4 py-3 font-semibold text-neutral-400 text-xs uppercase tracking-wider whitespace-nowrap">
                   Status
                 </th>
                 <th
@@ -212,7 +225,7 @@ export default function ComparisonTable() {
             <tbody>
               {filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={10} className="px-4 py-10 text-center text-neutral-500 text-sm">
+                  <td colSpan={11} className="px-4 py-10 text-center text-neutral-500 text-sm">
                     No firms match the current filters.
                   </td>
                 </tr>
@@ -283,6 +296,14 @@ export default function ComparisonTable() {
                     </td>
                     <td className="px-4 py-4 text-xs text-neutral-400 whitespace-nowrap">
                       {firm.payoutSpeed}
+                    </td>
+                    <td className="px-4 py-4 whitespace-nowrap">
+                      <span className={clsx(
+                        'text-xs font-medium',
+                        firm.fundingType === 'sim' ? 'text-blue-400' : 'text-purple-400'
+                      )}>
+                        {getFundingTypeLabel(firm.fundingType)}
+                      </span>
                     </td>
                     <td className="px-4 py-4">
                       <FirmStatusBadge status={firm.status} />

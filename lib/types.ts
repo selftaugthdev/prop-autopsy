@@ -3,6 +3,9 @@ export type EvalType = 'one-step' | 'two-step' | 'instant'
 export type FeeModel = 'one-time' | 'subscription'
 export type DrawdownType = 'EOD-trailing' | 'intraday-trailing' | 'static'
 export type NewsTradingPolicy = 'allowed' | 'restricted' | 'prohibited'
+// sim = trades execute on a simulated account, not hitting the exchange (no CME pro data fee)
+// live = trades go to the actual exchange (CME professional data fee applies)
+export type FundingType = 'sim' | 'live'
 
 export interface Firm {
   name: string
@@ -12,6 +15,7 @@ export interface Firm {
   reportNumber: string
 
   // Evaluation
+  fundingType: FundingType
   evalType: EvalType
   feeModel: FeeModel
   accountSizes: number[]

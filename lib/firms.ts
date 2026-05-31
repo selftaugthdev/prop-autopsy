@@ -7,6 +7,7 @@ export const firms: Firm[] = [
     tagline: 'The most popular firm in futures prop. Solid infrastructure, strict consistency rule.',
     status: 'active',
     reportNumber: '001',
+    fundingType: 'sim',
     evalType: 'one-step',
     feeModel: 'one-time',
     accountSizes: [25000, 50000, 100000, 150000, 250000, 300000],
@@ -74,6 +75,7 @@ export const firms: Firm[] = [
     tagline: 'Lower price, simpler rules. No consistency cap. Built for event-driven traders.',
     status: 'active',
     reportNumber: '002',
+    fundingType: 'sim',
     evalType: 'two-step',
     feeModel: 'one-time',
     accountSizes: [50000, 100000, 150000],
@@ -141,6 +143,7 @@ export const firms: Firm[] = [
     tagline: 'Solid rules, no consistency cap, and a growing payout track record.',
     status: 'active',
     reportNumber: '003',
+    fundingType: 'sim',
     evalType: 'one-step',
     feeModel: 'one-time',
     accountSizes: [10000, 25000, 50000, 75000, 100000, 150000, 200000],
@@ -208,6 +211,7 @@ export const firms: Firm[] = [
     tagline: 'The original futures prop firm. Legacy track record. Subscription model. Strictest drawdown.',
     status: 'active',
     reportNumber: '004',
+    fundingType: 'sim',
     evalType: 'one-step',
     feeModel: 'subscription',
     accountSizes: [50000, 100000, 150000],
@@ -277,6 +281,7 @@ export const firms: Firm[] = [
     tagline: 'Best rule set in class. Shorter history. Growing trust. Worth watching.',
     status: 'active',
     reportNumber: '005',
+    fundingType: 'sim',
     evalType: 'one-step',
     feeModel: 'one-time',
     accountSizes: [25000, 50000, 100000, 150000, 200000],
@@ -338,6 +343,212 @@ export const firms: Firm[] = [
     whoIsItFor:
       'Event-driven traders, macro-focused NQ scalpers, and anyone who wants maximum rule freedom with an Apex-equivalent drawdown structure.',
   },
+  {
+    name: 'TakeProfitTrader',
+    slug: 'takeprofittrader',
+    tagline: 'No consistency rule, EOD trailing, one-step. A clean Apex alternative without the 30% cap.',
+    status: 'active',
+    reportNumber: '006',
+    fundingType: 'sim',
+    evalType: 'one-step',
+    feeModel: 'one-time',
+    accountSizes: [25000, 50000, 100000, 150000, 200000],
+    price50k: 175,
+    drawdownType: 'EOD-trailing',
+    drawdownAmount: 2500,
+    profitTarget: 3000,
+    hasConsistencyRule: false,
+    consistencyRuleDetail: 'No consistency rule.',
+    hasDailyLossLimit: true,
+    dailyLossLimit: 1000,
+    newsTrading: 'restricted',
+    newsTradingDetail: 'Positions must be closed before major scheduled news events. No holding into releases.',
+    holdOverWeekend: true,
+    profitSplit: 80,
+    firstPayoutTarget: 3000,
+    payoutCadence: 'On request after 10 trading days funded',
+    payoutSpeed: '1–5 business days',
+    payoutMethods: ['ACH', 'Wire', 'Crypto'],
+    hasAffiliateProgram: true,
+    affiliateCommission: '10% per sale',
+    affiliateProgramOpen: true,
+    trustpilotScore: 4.2,
+    trustpilotReviewCount: 950,
+    lastVerified: '2026-05-01',
+    overallScore: 7.6,
+    verdict:
+      'TakeProfitTrader is the most direct Apex alternative for traders whose only complaint about Apex is the 30% consistency rule. The rule set is nearly identical — EOD trailing, same drawdown parameters, news restriction — but without the consistency cap. The lower 80% profit split (vs Apex\'s 100% on first $25K) is the real tradeoff. For traders who spike heavily on single sessions, that\'s worth it. For everyone else, evaluate whether the split reduction offsets what you gain.',
+    pros: [
+      'No consistency rule — large single-day profits count in full',
+      'EOD trailing drawdown — same forgiving structure as Apex',
+      'One-step evaluation, straightforward path',
+      'Weekend holds permitted',
+      'Competitive price vs Apex at full price',
+    ],
+    cons: [
+      '80% profit split is lower than Apex (100%) or Tradeify (90%)',
+      'News restriction policy — similar constraints to Apex',
+      'Smaller community than Apex — fewer payout verifications',
+      'Customer support response times lag behind larger firms',
+    ],
+    pricing:
+      'At $175 for the 50K evaluation (one-time), TPT sits slightly above Apex\'s full price. The math changes if you\'re comparing against Apex during a promo — Apex at 70% off is far cheaper. But if you\'re paying full price at either firm, TPT is competitive. Evaluate this firm specifically when Apex\'s consistency rule is your problem and you\'re not catching a promo.',
+    drawdownRules:
+      'EOD trailing drawdown of $2,500 on the 50K account — identical to Apex. Floor adjusts at end of day, not intraday. Same forgiving structure: a violent intraday reversal before close won\'t move your floor. Initial floor on 50K: $47,500.',
+    consistencyRules:
+      'No consistency rule. This is the defining difference from Apex. A $2,000 FOMC day counts in full toward your $3,000 profit target with no additional conditions. If your strategy concentrates P&L around specific sessions or events, TPT removes the structural friction Apex creates.',
+    payoutExperience:
+      'TPT pays via ACH, wire, and crypto. Payout experience is generally positive based on community reports, with most traders receiving funds within 1–5 business days. The payout volume is smaller than Apex\'s — fewer public verifications — but the reported experience is consistent. No major widespread payout issues documented.',
+    macroFit:
+      'Strong fit for traders whose sessions concentrate around a few high-conviction days per week. The combination of no consistency rule + EOD trailing drawdown means macro event traders can build a strategy around one or two weekly catalysts without worrying about consistency caps. The news restriction means you still need to close before the actual release — you can trade the reaction, not the print.',
+    failureScenarios: [
+      'Split math reality check: At 80% split vs Apex\'s 100% on the first $25K, the difference on a $3,000 first payout is $600 vs $3,000. That\'s $2,400 vs $3,000 — a meaningful gap on a small account. For traders chasing payout speed over total take-home, factor this into the real cost calculation.',
+      'News restriction error: TPT\'s news restriction is similar to Apex\'s. Entering a position 3 minutes before CPI expecting to close before the print but getting stuck — a common scenario in fast-moving NQ — results in a rule violation. Set alerts and be disciplined about the blackout window.',
+      'Pass rate assumption: Because TPT is less widely reviewed than Apex, fewer public pass/fail data points exist. Traders may underestimate their actual pass rate curve at this specific firm. Budget conservatively until your personal track record at TPT is established.',
+    ],
+    bottomLine:
+      'TakeProfitTrader solves exactly one problem: the Apex consistency rule. If that\'s your only issue with Apex, TPT is a direct swap with a lower split. If you also want news trading or the cheapest possible eval, look at Tradeify or MFF first.',
+    whoIsItFor:
+      'Apex traders frustrated solely by the 30% consistency rule who trade with news restrictions and are comfortable with an 80% split.',
+  },
+  {
+    name: 'Earn2Trade',
+    slug: 'earn2trade',
+    tagline: 'The education-first firm. Longest track record outside Topstep. Stricter rules, serious infrastructure.',
+    status: 'active',
+    reportNumber: '007',
+    fundingType: 'sim',
+    evalType: 'one-step',
+    feeModel: 'subscription',
+    accountSizes: [25000, 50000, 100000, 150000],
+    price50k: 150,
+    monthlyPrice50k: 150,
+    drawdownType: 'EOD-trailing',
+    drawdownAmount: 2000,
+    profitTarget: 3000,
+    hasConsistencyRule: false,
+    consistencyRuleDetail: 'No formal consistency rule in the Gauntlet Mini program.',
+    hasDailyLossLimit: true,
+    dailyLossLimit: 1000,
+    newsTrading: 'restricted',
+    newsTradingDetail: 'Restricted during major scheduled news events. Positions must be closed before news windows.',
+    holdOverWeekend: false,
+    profitSplit: 80,
+    firstPayoutTarget: 3000,
+    payoutCadence: 'On request',
+    payoutSpeed: '3–7 business days',
+    payoutMethods: ['ACH', 'Wire'],
+    hasAffiliateProgram: true,
+    affiliateCommission: '10% per sale',
+    affiliateProgramOpen: true,
+    trustpilotScore: 4.5,
+    trustpilotReviewCount: 1400,
+    lastVerified: '2026-05-01',
+    overallScore: 7.0,
+    verdict:
+      'Earn2Trade is the only firm reviewed that treats trader education as a core product rather than an afterthought. The Gauntlet Mini\'s subscription model and stricter drawdown ($2,000 vs $2,500) make it structurally harder than most competitors at the same price. But the education infrastructure — courses, market analysis, structured learning — makes it the right home for traders who want to build skills alongside chasing a funded account. Not the best product for experienced traders hunting efficiency.',
+    pros: [
+      'Integrated education platform — courses, market analysis, structured learning',
+      'Longest track record outside Topstep — established 2016',
+      'High Trustpilot score with substantial review volume',
+      'No consistency rule in the Gauntlet Mini program',
+      'Serious, professional operation — not a startup prop firm',
+    ],
+    cons: [
+      'Subscription model ($150/month) compounds cost on slow months',
+      'No weekend holds — limits strategy flexibility',
+      'Tighter drawdown ($2,000 vs competitors\' $2,500)',
+      '80% profit split is below top competitors',
+      'News restriction similar to Apex and TPT',
+    ],
+    pricing:
+      'Earn2Trade\'s Gauntlet Mini costs $150/month for the 50K-equivalent account. Like Topstep, the subscription model means slow months cost the same as productive ones. At two months per attempt average: $300 before funded. The education platform adds value that\'s hard to price — if you\'re actively using the courses, the monthly fee buys more than just the evaluation.',
+    drawdownRules:
+      'EOD trailing drawdown of $2,000 — tighter than most competitors at this tier. Floor adjusts at end of day. On 50K, initial floor is $48,000. This $500 difference from Apex\'s $2,500 means less buffer for volatile weeks. The EOD structure protects against intraday spikes raising the floor, but the tighter absolute amount requires more disciplined position sizing.',
+    consistencyRules:
+      'No formal consistency rule in the Gauntlet Mini program. All daily profits count equally. This is a significant advantage over Apex for event-driven traders, partly offset by the tighter drawdown and no-weekend-holds restriction.',
+    payoutExperience:
+      'Earn2Trade has a multi-year payout track record with substantial volume. Payouts arrive via ACH or wire within 3–7 business days. No major widespread payout issues have been documented in the firm\'s history. The established infrastructure and compliance focus means payout disputes are handled more formally than at newer firms.',
+    macroFit:
+      'Earn2Trade suits disciplined day traders who don\'t rely on overnight or weekend holds and can trade around news restrictions. The tighter drawdown makes it less forgiving during high-volatility weeks. The education platform specifically benefits traders who want to improve their macro analysis alongside their prop trading journey.',
+    failureScenarios: [
+      'Subscription pressure compounds with tighter drawdown: A volatile week where you lose $500 across three days leaves you with $1,500 of drawdown buffer — in month 2 of your subscription. The pressure to recover quickly can lead to over-leveraging into a blowup.',
+      'Weekend hold violation: No-weekend-hold rule catches traders who let a Friday position run. Unlike a loss, this is a disqualification — the position size and P&L are irrelevant.',
+      'Education investment vs. eval pace: Traders who spend time on Earn2Trade\'s courses may move slower through the evaluation than competitors. This is actually the point of the platform — but traders who came for the eval and ignore the education are paying for infrastructure they\'re not using.',
+    ],
+    bottomLine:
+      'Earn2Trade is the right firm for one specific trader: someone who wants to build trading skills alongside a funded account path, values institutional credibility, and can handle the subscription model\'s compounding cost. For pure efficiency-seekers, the combination of subscription + tighter drawdown + lower split makes it uncompetitive.',
+    whoIsItFor:
+      'Newer traders who want structured education integrated with their evaluation path, and traders who value institutional credibility over rule flexibility.',
+  },
+  {
+    name: 'Bulenox',
+    slug: 'bulenox',
+    tagline: 'Trader-friendly rules, competitive price. No consistency rule, news allowed, weekend holds.',
+    status: 'active',
+    reportNumber: '008',
+    fundingType: 'sim',
+    evalType: 'one-step',
+    feeModel: 'one-time',
+    accountSizes: [10000, 25000, 50000, 100000, 150000],
+    price50k: 155,
+    drawdownType: 'EOD-trailing',
+    drawdownAmount: 2500,
+    profitTarget: 3000,
+    hasConsistencyRule: false,
+    consistencyRuleDetail: 'No consistency rule.',
+    hasDailyLossLimit: true,
+    dailyLossLimit: 1000,
+    newsTrading: 'allowed',
+    newsTradingDetail: 'News trading is permitted. No blackout windows around economic releases.',
+    holdOverWeekend: true,
+    profitSplit: 90,
+    firstPayoutTarget: 3000,
+    payoutCadence: 'On request after 5 trading days funded',
+    payoutSpeed: '1–5 business days',
+    payoutMethods: ['Crypto (USDC/USDT)', 'Bank wire', 'ACH'],
+    hasAffiliateProgram: true,
+    affiliateCommission: '10% per sale',
+    affiliateProgramOpen: true,
+    trustpilotScore: 4.4,
+    trustpilotReviewCount: 480,
+    lastVerified: '2026-05-01',
+    overallScore: 7.9,
+    verdict:
+      'Bulenox combines a rule set that competes directly with MFF — no consistency rule, news trading allowed, weekend holds, EOD trailing — at a price point between Tradeify and Apex. The 90% split and faster minimum payout timeline (5 days vs some competitors\' 10+) add further appeal. The main limitation is a shorter operating history and smaller community than the top-tier firms. Worth watching as the track record builds.',
+    pros: [
+      'No consistency rule',
+      'News trading fully allowed',
+      'Weekend holds permitted',
+      '90% profit split from day one',
+      'EOD trailing drawdown — forgiving structure',
+    ],
+    cons: [
+      'Shorter operating history than Apex, Topstep, or Earn2Trade',
+      'Smaller community — fewer public payout verifications',
+      'Less brand recognition means less community knowledge for edge cases',
+      'Customer support less battle-tested than established firms',
+    ],
+    pricing:
+      'At $155 for the 50K evaluation (one-time), Bulenox sits in the mid-range. The rule set quality — no consistency rule, news allowed, weekend holds — at this price makes it competitive with Tradeify ($97) and MFF ($147) for rule-conscious traders. The 90% split is among the better one-time fee options reviewed.',
+    drawdownRules:
+      'EOD trailing drawdown of $2,500 — same parameters as Apex and MFF. Floor adjusts at market close. Initial floor on 50K: $47,500. The combination of this drawdown structure with news trading allowed and no consistency rule means Bulenox is structurally similar to MFF — the main differentiator is operating history and community size.',
+    consistencyRules:
+      'No consistency rule. Every dollar of profit counts equally regardless of session. Combined with news trading allowed and weekend holds, Bulenox offers the same structural advantages as MFF with a slightly faster minimum funded payout timeline.',
+    payoutExperience:
+      'Bulenox pays via crypto (USDC/USDT preferred), wire, or ACH. Community reports on payout experience are positive, though the sample size is smaller than established competitors. Crypto payouts are typically fastest. The 5-day minimum funded trading period before first payout is shorter than some competitors.',
+    macroFit:
+      'Bulenox is well-suited to macro event traders. No restrictions on news trading means you can hold through FOMC, CPI, and NFP without rule friction. Combined with EOD trailing and no consistency rule, the full macro-event trading toolkit is available without constraint.',
+    failureScenarios: [
+      'Trust calibration: Bulenox\'s shorter history means less public data on behavior during firm stress — high payout volumes or adverse market events. Scale account sizes conservatively until the track record is more established.',
+      'Community knowledge gap: At Apex, virtually any edge case or rule interpretation question has been discussed in public forums. At Bulenox, less documented community precedent means traders may need to contact support directly for interpretations — with less certainty about the answer.',
+      'EOD drawdown precision: Same as any EOD trailing firm — a profitable morning followed by a complete afternoon reversal can lock in a higher floor at close. Profit-taking discipline and position sizing relative to the $2,500 buffer remain critical.',
+    ],
+    bottomLine:
+      'Bulenox is a strong option for traders who want MFF-level rule flexibility with a slightly different pricing and payout structure. The primary consideration is comfort with a shorter operating history. If MFF\'s track record satisfies you, Bulenox should too — they\'re close peers.',
+    whoIsItFor:
+      'Event-driven and macro-focused traders who want maximum rule freedom, a competitive split, and are comfortable with newer firm counterparty risk.',
+  },
 ]
 
 export function getFirmBySlug(slug: string): Firm | undefined {
@@ -376,10 +587,17 @@ export function getNewsTradingLabel(policy: Firm['newsTrading']): string {
   return labels[policy]
 }
 
+export function getFundingTypeLabel(type: Firm['fundingType']): string {
+  return type === 'sim' ? 'Sim-Funded' : 'Live-Funded'
+}
+
 export const affiliateLinks: Record<string, string> = {
   apex: 'https://apextraderfunding.com/',
   tradeify: 'https://tradeify.co/',
   tradeday: 'https://tradeday.com/',
   topstep: 'https://topstep.com/',
   myfundedfutures: 'https://myfundedfutures.com/',
+  takeprofittrader: 'https://takeprofittrader.com/',
+  earn2trade: 'https://earn2trade.com/',
+  bulenox: 'https://bulenox.com/',
 }
