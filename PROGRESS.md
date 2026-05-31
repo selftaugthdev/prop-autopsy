@@ -1,6 +1,6 @@
 # PropAutopsy — Build Progress
 
-> Summary of everything built. Last updated: May 2026.
+> Summary of everything built. Last updated: May 31 2026.
 
 ---
 
@@ -39,6 +39,7 @@
 | `/blog/[slug]` | SSG | Individual analysis post |
 | `/newsletter` | Static | Newsletter landing (Beehiiv embed placeholder) |
 | `/about` | Static | Transparency + full affiliate disclosure |
+| `/gex-converter` | Static | QQQ→NQ and SPY→ES options level converter (client) |
 | `/go/[firm]` | Dynamic | Affiliate redirect route |
 
 ---
@@ -57,6 +58,8 @@
 | `NQRiskCalculator.tsx` | Client | Max contracts by drawdown / daily limit / risk % |
 | `ConsistencyCalculator.tsx` | Client | Compliance checker for Apex-style 30% rule |
 | `ProfitSplitConverter.tsx` | Client | Gross profit → net after split + fees + tax |
+
+> The GEX converter is a self-contained page component (`app/gex-converter/page.tsx`) with no separate component file.
 
 ---
 
@@ -98,6 +101,14 @@
 | NQ/MNQ Position Size | Stop loss × contracts → max size within firm drawdown rules |
 | Consistency Rule | Biggest day as % of total → compliant? How much more needed? |
 | Profit Split | Gross → split → payout fee → SE tax → income tax → net take-home + reverse calc |
+
+---
+
+## Standalone Tools
+
+| Route | Description |
+|---|---|
+| `/gex-converter` | Converts QQQ/SPY options and GEX levels to NQ/ES futures price equivalents. Enter live reference prices to derive the exact current multiplier. Supports QQQ→NQ, SPY→ES, and inverse directions. Level types: Gamma Flip, Call Wall, Put Wall, Vol Trigger, HV Trigger, Key Level, Custom. Copy-all to clipboard. |
 
 ---
 
