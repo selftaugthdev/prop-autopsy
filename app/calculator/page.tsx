@@ -47,19 +47,17 @@ export default function CalculatorPage() {
           Three calculators built for futures prop traders. True cost modeling, position sizing
           within firm drawdown rules, and consistency rule compliance checking.
         </p>
-        <div className="mt-3 flex items-center gap-4 text-sm">
-          <Link
-            href="/compare"
-            className="text-neutral-500 hover:text-neutral-300 flex items-center gap-1 transition-colors"
-          >
+        <div className="mt-3 flex flex-wrap items-center gap-4 text-sm">
+          <Link href="/compare" className="text-neutral-500 hover:text-neutral-300 flex items-center gap-1 transition-colors">
             Compare firm rules <ArrowRight size={14} />
           </Link>
           <span className="text-neutral-700">·</span>
-          <Link
-            href="/quiz"
-            className="text-neutral-500 hover:text-neutral-300 flex items-center gap-1 transition-colors"
-          >
+          <Link href="/quiz" className="text-neutral-500 hover:text-neutral-300 flex items-center gap-1 transition-colors">
             Find your firm <ArrowRight size={14} />
+          </Link>
+          <span className="text-neutral-700">·</span>
+          <Link href="/gex-converter" className="text-neutral-500 hover:text-neutral-300 flex items-center gap-1 transition-colors">
+            GEX level converter <ArrowRight size={14} />
           </Link>
         </div>
       </div>

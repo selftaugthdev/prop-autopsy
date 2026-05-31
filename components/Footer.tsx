@@ -53,6 +53,7 @@ export default function Footer() {
               {[
                 { href: '/compare', label: 'Comparison Table' },
                 { href: '/calculator', label: 'Calculators' },
+                { href: '/gex-converter', label: 'GEX Level Converter' },
                 { href: '/rule-changes', label: 'Rule Change Tracker' },
                 { href: '/hidden-costs', label: 'Hidden Costs Guide' },
                 { href: '/countries', label: 'Country Eligibility' },
