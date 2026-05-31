@@ -55,6 +55,7 @@ export default function Footer() {
                 { href: '/calculator', label: 'Calculators' },
                 { href: '/rule-changes', label: 'Rule Change Tracker' },
                 { href: '/hidden-costs', label: 'Hidden Costs Guide' },
+                { href: '/countries', label: 'Country Eligibility' },
                 { href: '/payouts', label: 'Payout Tracker' },
                 { href: '/quiz', label: 'Firm Finder Quiz' },
                 { href: '/blog', label: 'Analysis' },

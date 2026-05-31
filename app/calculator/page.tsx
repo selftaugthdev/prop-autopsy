@@ -6,6 +6,7 @@ import { ArrowRight } from 'lucide-react'
 import TrueCostCalculator from '@/components/TrueCostCalculator'
 import NQRiskCalculator from '@/components/NQRiskCalculator'
 import ConsistencyCalculator from '@/components/ConsistencyCalculator'
+import ProfitSplitConverter from '@/components/ProfitSplitConverter'
 import clsx from 'clsx'
 
 const tabs = [
@@ -23,6 +24,11 @@ const tabs = [
     id: 'consistency',
     label: 'Consistency Rule',
     description: 'Will your biggest day fail the 30% cap?',
+  },
+  {
+    id: 'splitter',
+    label: 'Profit Split',
+    description: 'Net take-home after fees & tax',
   },
 ]
 
@@ -127,6 +133,19 @@ export default function CalculatorPage() {
             </p>
           </div>
           <ConsistencyCalculator />
+        </div>
+      )}
+
+      {activeTab === 'splitter' && (
+        <div>
+          <div className="mb-6">
+            <h2 className="text-xl font-bold text-neutral-100 mb-2">Profit Split Converter</h2>
+            <p className="text-sm text-neutral-400 leading-relaxed max-w-2xl">
+              Enter your gross funded profit, split percentage, payout method, and tax situation.
+              See your real net take-home — and how much you need to earn to hit a target net amount.
+            </p>
+          </div>
+          <ProfitSplitConverter />
         </div>
       )}
 
