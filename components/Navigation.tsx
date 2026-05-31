@@ -12,6 +12,7 @@ const navLinks = [
   { href: '/compare', label: 'Compare' },
   { href: '/calculator', label: 'Tools' },
   { href: '/rule-changes', label: 'Rule Changes' },
+  { href: '/guide', label: 'Guide' },
   { href: '/blog', label: 'Analysis' },
 ]
 

@@ -4,6 +4,7 @@ import { firms } from '@/lib/firms'
 import { posts, getCategoryLabel } from '@/lib/posts'
 import FirmCard from '@/components/FirmCard'
 import FirmStatusBadge from '@/components/FirmStatusBadge'
+import NewsletterSignup from '@/components/NewsletterSignup'
 
 export default function HomePage() {
   const latestFirm = firms[0]
@@ -208,18 +209,17 @@ export default function HomePage() {
       {/* Newsletter CTA */}
       <section className="border-t border-neutral-800">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16">
-          <div className="max-w-xl mx-auto text-center">
-            <h2 className="text-2xl font-bold text-neutral-100 mb-3">Stay ahead of rule changes</h2>
-            <p className="text-neutral-400 text-sm mb-6 leading-relaxed">
-              Firm rules change without notice. Promo windows open and close. Get a weekly briefing:
-              firm status updates, rule changes, macro calendar + firm fit, and promo timing.
-            </p>
-            <Link
-              href="/newsletter"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-neutral-800 hover:bg-neutral-700 text-neutral-200 font-medium rounded-lg transition-colors"
-            >
-              Subscribe — it&apos;s free <ChevronRight size={16} />
-            </Link>
+          <div className="grid sm:grid-cols-2 gap-8 items-center max-w-4xl mx-auto">
+            <div>
+              <h2 className="text-2xl font-bold text-neutral-100 mb-3">
+                Discount codes + rule change alerts
+              </h2>
+              <p className="text-neutral-400 text-sm leading-relaxed">
+                When Apex runs 70% off, subscribers get the code first. When a firm changes its
+                drawdown rules, subscribers know before it hits Reddit. Free, no spam.
+              </p>
+            </div>
+            <NewsletterSignup variant="card" showBenefits={false} source="homepage" />
           </div>
         </div>
       </section>

@@ -59,6 +59,7 @@ export default function Footer() {
                 { href: '/countries', label: 'Country Eligibility' },
                 { href: '/payouts', label: 'Payout Tracker' },
                 { href: '/quiz', label: 'Firm Finder Quiz' },
+                { href: '/guide', label: 'Prop Firm Success Guide' },
                 { href: '/blog', label: 'Analysis' },
                 { href: '/newsletter', label: 'Newsletter' },
                 { href: '/about', label: 'Transparency' },

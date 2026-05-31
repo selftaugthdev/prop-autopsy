@@ -1,10 +1,11 @@
 import type { Metadata } from 'next'
-import { CheckCircle2 } from 'lucide-react'
+import NewsletterSignup from '@/components/NewsletterSignup'
+import { Tag, Bell, TrendingDown, BarChart3, BookOpen } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'Newsletter — Weekly Prop Firm Briefing',
+  title: 'Newsletter — Discount Codes, Rule Change Alerts & Firm Updates',
   description:
-    'Get weekly prop firm status updates, rule changes, macro calendar + firm fit, and promo timing. Free.',
+    'Subscriber-only discount codes for prop firm evaluations, rule change alerts, payout warnings, and weekly macro + firm fit briefing. Free.',
 }
 
 export default function NewsletterPage() {
@@ -19,71 +20,96 @@ export default function NewsletterPage() {
           The PropAutopsy Briefing
         </h1>
         <p className="text-neutral-400 leading-relaxed">
-          Weekly intelligence for funded futures traders. Firm status updates, rule changes,
-          macro calendar + prop firm fit, and promo timing.
+          The intel futures prop traders actually need: discount codes before they go
+          public, rule changes the moment they&apos;re verified, payout warnings, and a
+          weekly macro calendar matched to firm fit.
         </p>
       </div>
 
-      {/* What you get */}
-      <div className="bg-neutral-900 border border-neutral-800 rounded-xl p-6 mb-8">
-        <h2 className="font-semibold text-neutral-200 mb-4">What&apos;s in each issue</h2>
-        <div className="space-y-3">
-          {[
-            {
-              title: 'Firm status updates',
-              body: 'Any changes to payout processing, rule updates, or firm closures — reported as they happen.',
-            },
-            {
-              title: 'Rule change tracking',
-              body: 'Prop firms change rules without warning. We catch them and explain what they mean for active traders.',
-            },
-            {
-              title: 'Macro calendar + firm fit',
-              body: 'Upcoming FOMC, CPI, and NFP dates matched to which firms handle the volatility better.',
-            },
-            {
-              title: 'Promo timing',
-              body: "Apex, Tradeify, and others run 70%+ off promos. We track the windows so you don't pay full price.",
-            },
-          ].map((item) => (
-            <div key={item.title} className="flex items-start gap-3">
-              <CheckCircle2 size={16} className="text-green-400 mt-0.5 flex-shrink-0" />
-              <div>
-                <div className="text-sm font-medium text-neutral-200">{item.title}</div>
-                <div className="text-xs text-neutral-500 leading-relaxed">{item.body}</div>
-              </div>
+      {/* Social proof / credibility */}
+      <div className="flex flex-wrap justify-center gap-4 mb-8 text-xs text-neutral-600">
+        <span>Written by an active NQ/MNQ trader</span>
+        <span className="text-neutral-800">·</span>
+        <span>Affiliate relationships always disclosed</span>
+        <span className="text-neutral-800">·</span>
+        <span>No paid placements</span>
+      </div>
+
+      {/* Signup form */}
+      <div className="mb-10">
+        <NewsletterSignup
+          variant="card"
+          heading="Subscribe"
+          subheading="Free. Unsubscribe any time. First email includes the current best discount code for each major firm."
+          showBenefits={false}
+          source="newsletter-page"
+        />
+      </div>
+
+      {/* What's in each issue */}
+      <div className="space-y-3 mb-10">
+        <h2 className="text-xs font-semibold text-neutral-500 uppercase tracking-wider mb-4">
+          What&apos;s in each issue
+        </h2>
+        {[
+          {
+            icon: <Tag size={16} />,
+            title: 'Subscriber-only discount codes',
+            body: 'Prop firms run 70–80% off promos that open and close without warning. Subscribers get the code and the window — often before it\'s posted publicly anywhere. At Apex\'s full price of $167 vs a promo price of $35, this alone is worth the subscribe.',
+            color: 'text-red-400',
+          },
+          {
+            icon: <Bell size={16} />,
+            title: 'Rule change alerts',
+            body: 'Firms change drawdown rules, consistency caps, payout policies, and news restrictions without announcement. Subscribers are notified the moment a change is verified — not days later when someone posts about it on Reddit.',
+            color: 'text-amber-400',
+          },
+          {
+            icon: <TrendingDown size={16} />,
+            title: 'Firm status updates',
+            body: 'Payout slowdowns and pauses follow a pattern before they become public crises. Subscribers get early-warning reports when community signals indicate something is off at a firm, with context on whether it\'s a blip or a red flag.',
+            color: 'text-blue-400',
+          },
+          {
+            icon: <BarChart3 size={16} />,
+            title: 'Weekly macro calendar + firm fit',
+            body: 'Upcoming FOMC, CPI, and NFP dates, matched against which firm rules create friction or opportunity around those events. If you trade NQ around macro catalysts, this is the briefing that tells you which firm to be at — and which to avoid — heading into a big week.',
+            color: 'text-green-400',
+          },
+          {
+            icon: <BookOpen size={16} />,
+            title: 'New analysis and guides',
+            body: 'New forensic firm analysis, failure scenario posts, and tools posted to PropAutopsy delivered to your inbox. No need to check the site.',
+            color: 'text-purple-400',
+          },
+        ].map((item) => (
+          <div key={item.title} className="flex items-start gap-4 bg-neutral-900 border border-neutral-800 rounded-xl p-4">
+            <span className={clsx('flex-shrink-0 mt-0.5', item.color)}>{item.icon}</span>
+            <div>
+              <div className="text-sm font-semibold text-neutral-200 mb-1">{item.title}</div>
+              <div className="text-xs text-neutral-500 leading-relaxed">{item.body}</div>
             </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Beehiiv embed placeholder */}
-      <div className="bg-neutral-900 border border-neutral-800 rounded-xl p-6 mb-6">
-        <h2 className="font-semibold text-neutral-200 mb-4">Subscribe</h2>
-        {/* TODO: Replace with Beehiiv embed snippet */}
-        <div className="space-y-3">
-          <div>
-            <label className="block text-xs text-neutral-500 mb-1.5">Email address</label>
-            <input
-              type="email"
-              placeholder="your@email.com"
-              className="w-full bg-neutral-800 border border-neutral-700 rounded-lg px-4 py-3 text-sm text-neutral-200 placeholder-neutral-600 focus:outline-none focus:border-neutral-500"
-            />
           </div>
-          <button className="w-full py-3 bg-red-600 hover:bg-red-500 text-white font-semibold rounded-lg transition-colors text-sm">
-            Subscribe — it&apos;s free
-          </button>
-        </div>
-        <p className="text-xs text-neutral-600 mt-3">
-          No spam. Unsubscribe any time. Affiliate relationships are always disclosed.
-        </p>
+        ))}
       </div>
 
-      {/* Credibility */}
-      <div className="text-center text-xs text-neutral-600 space-y-1">
-        <div>Written by an active NQ/MNQ trader</div>
-        <div>No paid placements · Affiliate relationships disclosed</div>
+      {/* Transparency */}
+      <div className="text-center text-xs text-neutral-700 leading-relaxed space-y-1 border-t border-neutral-800 pt-8">
+        <div>Written by an active NQ/MNQ trader. Not financial advice.</div>
+        <div>
+          Affiliate relationships are disclosed in every relevant email and on the{' '}
+          <a href="/about" className="text-neutral-600 hover:text-neutral-400 underline">
+            Transparency page
+          </a>
+          .
+        </div>
+        <div>Discount codes are genuine — never a manufactured or expired link.</div>
       </div>
     </div>
   )
+}
+
+// clsx needed for server component
+function clsx(...classes: (string | undefined | false | null)[]) {
+  return classes.filter(Boolean).join(' ')
 }
